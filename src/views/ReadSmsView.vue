@@ -36,6 +36,7 @@ interface PhoneEntry {
 }
 
 const acquired = ref<PhoneEntry[]>([]);
+const reacquiringId = ref<string | null>(null);
 let entryCounter = 0;
 
 // 全局时钟，每秒跳动，让剩余倒计时平滑变化
@@ -65,6 +66,31 @@ async function init(): Promise<void> {
   }
 }
 
+async function requestAcquire(targetProjectId: number, targetPhone: string): Promise<void> {
+  const data = await request<AcquirePhoneResult>(
+    `/sms/acquirephone?project_id=${targetProjectId}&phone=${encodeURIComponent(targetPhone.trim())}`,
+  );
+
+  if (!data.phone) {
+    toast.add({ severity: 'error', summary: '获取手机号失败', detail: '服务器未返回手机号，请稍后重试', life: 3200 });
+    return;
+  }
+
+  const entry = reactive<PhoneEntry>({
+    id: String(entryCounter++),
+    phone: data.phone,
+    projectId: targetProjectId,
+    recordId: data.occupationRecordId ?? null,
+    status: 'polling',
+    result: null,
+    error: null,
+    timer: null,
+    startTime: Date.now(),
+  });
+  acquired.value.push(entry);
+  startPolling(entry);
+}
+
 async function acquirephone(): Promise<void> {
   if (!projectId.value) {
     toast.add({ severity: 'warn', summary: '请填写完整', detail: '请选择项目', life: 2200 });
@@ -72,28 +98,7 @@ async function acquirephone(): Promise<void> {
   }
   loading.value = true;
   try {
-    const data = await request<AcquirePhoneResult>(
-      `/sms/acquirephone?project_id=${projectId.value}&phone=${encodeURIComponent(phone.value.trim())}`
-    );
-
-    if (!data.phone) {
-      toast.add({ severity: 'error', summary: '获取手机号失败', detail: '服务器未返回手机号，请稍后重试', life: 3200 });
-      return;
-    }
-
-    const entry = reactive<PhoneEntry>({
-      id: String(entryCounter++),
-      phone: data.phone,
-      projectId: projectId.value,
-      recordId:data.occupationRecordId ?? null,
-      status: 'polling',
-      result: null,
-      error: null,
-      timer: null,
-      startTime: Date.now(),
-    });
-    acquired.value.push(entry);
-    startPolling(entry);
+    await requestAcquire(projectId.value, phone.value);
   } catch (error) {
     toast.add({
       severity: 'error',
@@ -103,6 +108,26 @@ async function acquirephone(): Promise<void> {
     });
   } finally {
     loading.value = false;
+  }
+}
+
+async function reacquireEntry(id: string): Promise<void> {
+  const entry = acquired.value.find((item) => item.id === id);
+  if (!entry || reacquiringId.value) return;
+  if (entry.status !== 'done' || !entry.result?.sms?.verifycode) return;
+
+  reacquiringId.value = id;
+  try {
+    await requestAcquire(entry.projectId, entry.phone);
+  } catch (error) {
+    toast.add({
+      severity: 'error',
+      summary: '再次获取失败',
+      detail: error instanceof Error ? error.message : '请稍后重试',
+      life: 3200,
+    });
+  } finally {
+    reacquiringId.value = null;
   }
 }
 
@@ -323,7 +348,16 @@ onMounted(() => {
                   {{ entry.status === 'polling' ? remainingSeconds(entry) + ' 秒' : '-' }}
                 </td>
                 <td class="py-3 font-semibold">{{ statusLabel(entry.status) }}</td>
-                <td class="py-3 flex justify-center gap-1">
+                <td class="flex justify-center gap-1 py-3">
+                  <Button
+                    v-if="entry.status === 'done' && entry.result?.sms?.verifycode"
+                    label="再次免费获取"
+                    severity="success"
+                    outlined
+                    size="small"
+                    :loading="reacquiringId === entry.id"
+                    @click="reacquireEntry(entry.id)"
+                  />
                   <Button
                     v-if="entry.status === 'polling'"
                     label="释放"
