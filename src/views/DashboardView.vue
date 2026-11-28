@@ -127,14 +127,14 @@ async function copyInvite(): Promise<void> {
           </div>
         </div>
         <div class="my-5 h-px bg-slate-100" />
-        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">我的邀请码</div>
+        <!-- <div class="text-xs font-bold uppercase tracking-wider text-slate-400">我的邀请码</div>
         <div class="mt-2 flex items-center gap-2">
           <div class="flex-1 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-2.5 font-mono font-bold tracking-[0.2em] text-indigo-600">
             {{ auth.user?.invite_code || '-' }}
           </div>
           <Button icon="pi pi-copy" label="复制" severity="secondary" outlined size="small" @click="copyInvite" />
         </div>
-        <p class="mt-2 text-xs text-slate-400">好友注册时填写你的邀请码，即可成为你的下级。</p>
+        <p class="mt-2 text-xs text-slate-400">好友注册时填写你的邀请码，即可成为你的下级。</p> -->
       </section>
 
       <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
