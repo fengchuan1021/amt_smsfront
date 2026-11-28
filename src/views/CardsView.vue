@@ -327,7 +327,7 @@ onMounted(load);
       <div v-else class="overflow-x-auto">
         <table class="w-full min-w-[1680px] text-left text-sm">
           <thead class="border-b border-slate-100 text-xs uppercase tracking-wider text-slate-400">
-            <tr><th class="w-12 px-4 py-3"><input type="checkbox" :checked="allVisibleSelected" aria-label="选择当前列表全部手机卡" @change="toggleVisibleSelection" /></th><th class="px-4 py-3">手机号</th><th class="px-4 py-3">运营商</th><th class="px-4 py-3">地区</th><th class="px-4 py-3">设备标识</th><th class="px-4 py-3">分组</th><th class="px-4 py-3">备注</th><th class="px-4 py-3">状态</th><th class="px-4 py-3">最后上报</th><th class="px-4 py-3">已用项目</th><th class="min-w-[280px] px-4 py-3">操作</th></tr>
+            <tr><th class="w-12 px-4 py-3"><input type="checkbox" :checked="allVisibleSelected" aria-label="选择当前列表全部手机卡" @change="toggleVisibleSelection" /></th><th class="px-4 py-3">手机号</th><th class="px-4 py-3">运营商</th><th class="px-4 py-3">地区</th><th class="px-4 py-3">分组</th><th class="px-4 py-3">备注</th><th class="px-4 py-3">状态</th><th class="px-4 py-3">最后上报</th><th class="px-4 py-3">已用项目</th><th class="min-w-[280px] px-4 py-3">操作</th></tr>
           </thead>
           <tbody class="divide-y divide-slate-100">
             <tr v-for="item in filteredCards" :key="item.id" class="transition hover:bg-slate-50">
@@ -335,7 +335,7 @@ onMounted(load);
               <td class="px-4 py-4 font-mono font-semibold text-slate-800">{{ item.phone }}</td>
               <td class="px-4 py-4 text-slate-600">{{ optionLabel(ISP_OPTIONS, item.card_isp) }}</td>
               <td class="px-4 py-4 text-slate-600">{{ optionLabel(AREA_OPTIONS, item.card_area) }}</td>
-              <td class="px-4 py-4 font-mono text-xs text-slate-500">{{ item.device_id || '-' }}</td>
+              <!-- <td class="px-4 py-4 font-mono text-xs text-slate-500">{{ item.device_id || '-' }}</td> -->
               <td class="px-4 py-4"><Tag :value="item.group_name || '未分组'" :severity="item.group_name ? 'info' : 'secondary'" /></td>
               <!-- <td class="px-4 py-4"><Tag :value="customPriceLabel(item)" :severity="projectsPriceOf(item).size ? 'info' : 'secondary'" :title="customPriceTitle(item)" /></td> -->
               <td class="px-4 py-4 text-slate-500">{{ item.remark || '-' }}</td>

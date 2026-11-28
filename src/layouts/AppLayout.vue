@@ -40,6 +40,11 @@ const pageSubtitle = computed(() => String(route.meta.subtitle || ''));
 const roleLabel = computed(() => ({ admin: '管理员', dealer: '卡商', consumer: '消费者' })[role.value]);
 const menuModel = [{ label: '退出登录', icon: 'pi pi-sign-out', command: () => handleLogout() }];
 
+const notices = [
+  '本网站仅作为防止信息泄漏的目的使用,请勿违法犯罪,否则后果自负.',
+  '软件开发,项目对接等更多业务请联系客服.',
+];
+
 function isActive(to: string): boolean {
   return route.path === to || route.path.startsWith(`${to}/`);
 }
@@ -250,7 +255,7 @@ onUnmounted(() => {
 <template>
   <div class="min-h-screen bg-slate-50">
     <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
-      <div class="flex h-[72px] items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div class="grid h-[92px] grid-cols-[minmax(0,1fr)_auto] grid-rows-[56px_36px] items-center gap-x-2 px-4 sm:h-[72px] sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:grid-rows-1 sm:gap-x-4 sm:px-6 lg:px-8">
         <div class="flex min-w-0 items-center gap-3">
           <Button
             icon="pi pi-bars"
@@ -265,12 +270,24 @@ onUnmounted(() => {
             <img src="/yazi.png" alt="鸭子接码" class="h-9 w-9 object-contain" />
           </div>
           <div class="hidden sm:block">
-            <div class="text-lg font-extrabold tracking-tight text-slate-900">鸭子接码</div>
+           <div class="text-lg font-extrabold tracking-tight text-slate-900">鸭子接码</div>
+        
+           
           
           </div>
+          <div>客服飞机&nbsp;<span>@yazijiema</span></div>
         </div>
 
-        <div class="flex items-center gap-2 sm:gap-4">
+        <div
+          class="notice-marquee col-span-2 row-start-2 h-8 min-w-0 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:mx-2 sm:h-9"
+          role="region"
+          :aria-label="notices.join(' ')"
+        >
+          <div class="notice-track">
+            <span v-for="(text, index) in notices" :key="index" class="notice-item">{{ text }}</span>
+          </div>
+        </div>
+        <div class="col-start-2 row-start-1 flex items-center gap-2 sm:col-start-3 sm:gap-4">
           <button
             type="button"
             class="hidden items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-600 transition hover:border-indigo-200 hover:bg-indigo-100 sm:flex"
@@ -301,9 +318,9 @@ onUnmounted(() => {
       </div>
     </header>
 
-    <div class="flex min-h-[calc(100vh-72px)]">
+    <div class="flex min-h-[calc(100vh-92px)] sm:min-h-[calc(100vh-72px)]">
       <aside
-        class="fixed inset-y-[72px] left-0 z-30 w-64 border-r border-slate-200 bg-white px-4 py-6 transition-transform lg:static lg:translate-x-0"
+        class="fixed bottom-0 left-0 top-[92px] z-30 w-64 border-r border-slate-200 bg-white px-4 py-6 transition-transform sm:top-[72px] lg:static lg:inset-auto lg:translate-x-0"
         :class="mobileMenuOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'"
       >
         <div class="mb-5 px-3 text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400"></div>
@@ -432,3 +449,59 @@ onUnmounted(() => {
     </div>
   </div>
 </template>
+
+<style scoped>
+.notice-marquee {
+  overflow: hidden;
+  border-radius: 9999px;
+  background: #fff7ed;
+  container-type: inline-size;
+  mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+}
+
+.notice-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  height: 100%;
+  animation: notice-rtl 26s linear infinite;
+}
+
+.notice-marquee:hover .notice-track {
+  animation-play-state: paused;
+}
+
+.notice-item {
+  padding-right: 3.5rem;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: #c2410c;
+}
+
+.notice-item::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 0.55rem;
+  border-radius: 9999px;
+  background: currentColor;
+  vertical-align: 0.08em;
+}
+
+@keyframes notice-rtl {
+  from {
+    transform: translateX(100cqw);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice-track {
+    animation: none;
+  }
+}
+</style>

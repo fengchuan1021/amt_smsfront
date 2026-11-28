@@ -160,7 +160,7 @@ onMounted(load);
       </div>
       <div>
         <label class="mb-2 block text-xs font-bold text-slate-500">单价（元/次）</label>
-        <InputNumber v-model="form.price" class="w-full" :min="0" :max="10000" :min-fraction-digits="2" :max-fraction-digits="2" :step="0.01" :use-grouping="false" input-class="w-full" />
+        <InputNumber v-model="form.price" class="w-full" :min="0" :max="10000" :min-fraction-digits="2" :max-fraction-digits="2" :step="0.01" :use-grouping="false" input-class="w-full" :disabled="true"/>
         <p class="mt-1 text-xs text-slate-400">留空或设为 0 表示使用项目默认单价</p>
       </div>
       <div class="flex justify-end gap-2 pt-2"><Button label="取消" severity="secondary" text type="button" @click="dialogVisible = false" /><Button :label="`${editing?.override_id ? '更新' : '设置'}`" type="submit" :loading="submitting" /></div>
