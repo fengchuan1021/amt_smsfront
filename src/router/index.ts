@@ -51,10 +51,16 @@ const router = createRouter({
           meta: { title: '项目', subtitle: '查看管理员创建的短信项目', roles: ['dealer'] },
         },
         {
-          path: 'sms',
-          name: 'sms',
-          component: () => import('@/views/SmsView.vue'),
-          meta: { title: '短信记录', subtitle: '查看上报与消费的短信记录' },
+          path: 'receiveRecord',
+          name: 'dealer-receiveRecord',
+          component: () => import('@/views/receiveRecordView.vue'),
+          meta: { title: '消费记录', subtitle:'消费记录' },
+        },
+        {
+          path: 'dealer/balanceIncomeRecord',
+          name: 'dealer-balance-income',
+          component: () => import('@/views/card_dealer/balanceIncomeRecordView.vue'),
+          meta: { title: '收益记录', subtitle: '查看名下号码的接码收益', roles: ['dealer'] },
         },
         {
           path: 'read',

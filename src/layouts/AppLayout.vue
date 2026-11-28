@@ -28,7 +28,8 @@ const navItems: NavItem[] = [
   { label: '项目管理', icon: 'pi pi-folder', to: '/projects', roles: ['admin'] },
   { label: '项目', icon: 'pi pi-folder', to: '/dealer/projects', roles: ['dealer'] },
   { label: '信息接收', icon: 'pi pi-search', to: '/read' },
-  { label: '短信记录', icon: 'pi pi-comments', to: '/sms' },
+  { label: '消费记录', icon: 'pi pi-receipt', to: '/receiveRecord' },
+  { label: '收益记录', icon: 'pi pi-wallet', to: '/dealer/balanceIncomeRecord', roles: ['dealer'] },
 
   { label: '我的消费', icon: 'pi pi-receipt', to: '/reads', roles: ['consumer'] },
   { label: '用户管理', icon: 'pi pi-users', to: '/users', roles: ['admin'] },
