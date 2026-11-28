@@ -307,7 +307,7 @@ onUnmounted(() => {
         </div>
         <div class="space-y-4">
           <div class="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-800">
-            请使用 TRC20 网络转账下方精确金额。金额不一致时无法自动到账。订单 {{ formatAmount(active) }}，到账 {{ formatYuan(active.points) }} 元。
+            请使用 TRC20 网络转账下方精确金额(实际到账金额)。金额不一致时无法自动到账。订单 {{ formatAmount(active) }}，到账 {{ formatYuan(active.points) }} 元。
           </div>
           <div>
             <div class="text-xs font-bold text-slate-400">应付 USDT</div>

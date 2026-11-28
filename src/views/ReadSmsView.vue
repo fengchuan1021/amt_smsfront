@@ -263,12 +263,13 @@ onMounted(() => {
         <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
           <p class="font-bold">使用前请仔细阅读以下提示</p>
           <ol class="mt-2 list-decimal space-y-1 pl-5">
+            <li>所有项目同一个手机号30分钟内多次收取短信,只收取第一次的费用.</li>
             <li>我们仅提供短信接收服务，新号老号请自行检测，如不适合请勿使用！</li>
             <li>我们不持有号码，号码源自提供商，所以号码随时失效，重要业务切勿绑定。</li>
             <li>部分提供商为了利益最大化会在多个地方上卡，有可能导致账号被盗，请勿绑定重要业务。</li>
             <li>如果您不熟悉或者不会使用，请阅读使用帮助；不会用的情况下不建议使用。</li>
         
-            <li><span>加入</span><a href="https://t.me/+CqKeyHF3IkE4NmNl" target="_blank"  style="color:blue;text-decoration:underline;"> 鸭子接码 Telegram 群组</a></li>
+            <li><span>鸭子接码客服: @yazijiema 加入</span><a href="https://t.me/+CqKeyHF3IkE4NmNl" target="_blank"  style="color:blue;text-decoration:underline;"> 鸭子接码 Telegram 群组</a></li>
           </ol>
         </div>
       </template>
@@ -279,7 +280,7 @@ onMounted(() => {
         <form class="space-y-5" @submit.prevent="acquirephone">
           <div class="flex items-center gap-3">
             <label class="w-16 shrink-0 text-xs font-bold text-slate-500">选择项目</label>
-            <Dropdown v-model="projectId" :options="projects" option-label="name" option-value="id" placeholder="选择项目" filter filter-placeholder="搜索项目" class="flex-1"><template #option="slotProps"><div class="flex w-full items-center justify-between"><span>{{ slotProps.option.name }}</span><span class="text-xs text-slate-400">{{ formatYuan(slotProps.option.price) }} 元/次</span></div></template></Dropdown>
+            <Dropdown v-model="projectId" :options="projects" option-label="name" option-value="id" placeholder="选择项目" filter filter-placeholder="搜索项目" class="flex-1"><template #option="slotProps"><div class="flex w-full items-center justify-between"><span>{{ slotProps.option.name }}</span><span class="text-xs text-slate-400">{{ formatYuan(slotProps.option.price) }} 元/30分钟</span></div></template></Dropdown>
           </div>
           <div class="flex items-center gap-3">
             <label class="w-16 shrink-0 text-xs font-bold text-slate-500">指定手机号</label>
