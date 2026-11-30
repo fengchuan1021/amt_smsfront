@@ -276,7 +276,7 @@ onUnmounted(() => {
            
           
           </div>
-          <div>客服飞机&nbsp;<span>@yazijiema</span></div>
+       
         </div>
 
         <div
@@ -315,6 +315,7 @@ onUnmounted(() => {
             @click="userMenu.toggle($event)"
           />
           <Menu ref="userMenu" :model="menuModel" :popup="true" />
+         
         </div>
       </div>
     </header>
@@ -338,8 +339,15 @@ onUnmounted(() => {
             <i v-if="isActive(item.to)" class="pi pi-angle-right ml-auto text-xs" />
           </button>
         </nav>
-
-    
+        <div class="flex items-center gap-2 flex-col mt-4">
+          <!-- <div>联系客服</div> -->
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;"><img style="width: 32px; height: 32px;" src="/tato.png"/><span>@yazijiema</span></div>
+            <div style="display: flex; align-items: center; gap: 8px;"><img style="width: 32px; height: 32px;" src="/telegram.png"/><span>@yazijiema</span></div>
+          </div>
+          
+        </div>
+        
       </aside>
 
       <button
