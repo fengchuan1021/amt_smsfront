@@ -289,7 +289,7 @@ onMounted(() => {
           <p class="font-bold">使用前请仔细阅读以下提示</p>
           <ol class="mt-2 list-decimal space-y-1 pl-5">
             <li>所有项目同一个手机号30分钟内多次收取短信,只收取第一次的费用.</li>
-            <li>我们仅提供短信接收服务，新号老号请自行检测，如不适合请勿使用！</li>
+            <li>我们仅提供短信接收服务，新号老号请自行检测，如有问题，请联系客服退款.</li>
             <li>我们不持有号码，号码源自提供商，所以号码随时失效，重要业务切勿绑定。</li>
             <li>部分提供商为了利益最大化会在多个地方上卡，有可能导致账号被盗，请勿绑定重要业务。</li>
             <li>如果您不熟悉或者不会使用，请阅读使用帮助；不会用的情况下不建议使用。</li>
@@ -358,6 +358,7 @@ onMounted(() => {
                     :loading="reacquiringId === entry.id"
                     @click="reacquireEntry(entry.id)"
                   />
+                  
                   <Button
                     v-if="entry.status === 'polling'"
                     label="释放"

@@ -136,14 +136,14 @@ async function submit(): Promise<void> {
                 <label for="password" class="mb-2 block text-xs font-bold text-slate-500">密码</label>
                 <Password id="password" v-model="passwordModel" class="w-full" input-class="w-full" :feedback="false" toggle-mask placeholder="至少 6 位" required />
               </div>
-              <div v-if="activeTab === 'register'">
+              <!-- <div v-if="activeTab === 'register'">
                 <label for="invite" class="mb-2 block text-xs font-bold text-slate-500">邀请码 <span class="font-normal text-slate-400">（选填）</span></label>
                 <InputText id="invite" v-model="registerForm.invite_code" class="w-full" placeholder="填写邀请人的邀请码" />
-              </div>
+              </div> -->
               <Button :label="activeTab === 'login' ? '登录' : '注册并登录'" type="submit" class="w-full !rounded-xl" :loading="loading" />
             </form>
             <Divider />
-            <p class="text-center text-xs text-slate-400">安全可靠的短信管理基础设施</p>
+            <p class="text-center text-xs text-slate-400">鸭子平台属于正规平台，方便客户需求，请勿非法使用，如有使用违法犯罪，平台概不负责！</p>
           </template>
         </Card>
       </section>
