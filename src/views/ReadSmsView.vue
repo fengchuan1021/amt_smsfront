@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, reactive, ref, watch } from 'vue';
+import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import Button from 'primevue/button';
 import Card from 'primevue/card';
@@ -17,6 +17,12 @@ const projects = ref<Project[]>([]);
 const projectId = ref<number | null>(null);
 const phone = ref('');
 const loading = ref(false);
+const countLoading = ref(false);
+const projectCounts = ref<Record<number, number>>({});
+const selectedAvailable = computed<number | undefined>(() => {
+  const id = projectId.value;
+  return id != null ? projectCounts.value[id] : undefined;
+});
 
 const POLL_INTERVAL_MS = 2000;
 const TIMEOUT_MS = 300_000;
@@ -66,6 +72,22 @@ async function init(): Promise<void> {
   }
 }
 
+async function loadProjectCounts(): Promise<void> {
+  countLoading.value = true;
+  try {
+    const data = await request<{ items: { project_id: number; available: number }[] }>(
+      '/sms/availablecards',
+    );
+    const map: Record<number, number> = {};
+    for (const item of data.items) map[item.project_id] = item.available;
+    projectCounts.value = map;
+  } catch {
+    // 获取失败时保留上一次结果，避免下拉框数量闪烁为 0
+  } finally {
+    countLoading.value = false;
+  }
+}
+
 async function requestAcquire(targetProjectId: number, targetPhone: string): Promise<void> {
   const data = await request<AcquirePhoneResult>(
     `/sms/acquirephone?project_id=${targetProjectId}&phone=${encodeURIComponent(targetPhone.trim())}`,
@@ -108,6 +130,7 @@ async function acquirephone(): Promise<void> {
     });
   } finally {
     loading.value = false;
+    loadProjectCounts();
   }
 }
 
@@ -191,6 +214,7 @@ async function releaseEntry(id: string) {
 
   entry.status = 'idle';
   stopPolling(entry);
+  loadProjectCounts();
 } 
 
 async function blockEntry(id: string) {
@@ -223,6 +247,7 @@ async function blockEntry(id: string) {
 
   stopPolling(entry);
   acquired.value.splice(idx, 1);
+  loadProjectCounts();
 }
 
 function statusLabel(status: PhoneStatus) {
@@ -278,6 +303,7 @@ watch(projectId, (id) => {
 onMounted(() => {
   startClock();
   init();
+  loadProjectCounts();
 });
 </script>
 
@@ -305,7 +331,11 @@ onMounted(() => {
         <form class="space-y-5" @submit.prevent="acquirephone">
           <div class="flex items-center gap-3">
             <label class="w-16 shrink-0 text-xs font-bold text-slate-500">选择项目</label>
-            <Dropdown v-model="projectId" :options="projects" option-label="name" option-value="id" placeholder="选择项目" filter filter-placeholder="搜索项目" class="flex-1"><template #option="slotProps"><div class="flex w-full items-center justify-between"><span>{{ slotProps.option.name }}</span><span class="text-xs text-slate-400">{{ formatYuan(slotProps.option.price) }} 元/30分钟</span></div></template></Dropdown>
+            <Dropdown v-model="projectId" :options="projects" option-label="name" option-value="id" placeholder="选择项目" filter filter-placeholder="搜索项目" class="flex-1"><template #option="slotProps"><div class="flex w-full items-center justify-between gap-3"><span>{{ slotProps.option.name }}</span><span class="flex items-center gap-3 text-xs"><span class="text-slate-400">{{ formatYuan(slotProps.option.price) }} 元/30分钟</span><span class="font-semibold text-emerald-600">可用 {{ projectCounts[slotProps.option.id] ?? '-' }} 张</span></span></div></template></Dropdown>
+            <span class="shrink-0 whitespace-nowrap text-xs font-semibold text-emerald-600">
+              <i v-if="countLoading" class="pi pi-spin pi-spinner text-xs" />
+              <template v-else>可用 {{ selectedAvailable ?? '-' }} 张</template>
+            </span>
           </div>
           <div class="flex items-center gap-3">
             <label class="w-16 shrink-0 text-xs font-bold text-slate-500">指定手机号</label>
