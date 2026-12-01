@@ -61,6 +61,7 @@ function navigate(to: string): void {
 }
 
 const apps = ref<Project[]>([]);
+const appCounts = ref<Record<number, number>>({});
 const iconFailed = reactive<Record<number, boolean>>({});
 
 const selectedAppId = computed(() => {
@@ -70,6 +71,19 @@ const selectedAppId = computed(() => {
   const id = Number(value);
   return Number.isFinite(id) ? id : null;
 });
+
+async function loadAppCounts(): Promise<void> {
+  try {
+    const data = await request<{ items: { project_id: number; available: number }[] }>(
+      '/sms/availablecards',
+    );
+    const map: Record<number, number> = {};
+    for (const item of data.items) map[item.project_id] = item.available;
+    appCounts.value = map;
+  } catch {
+    // 静默失败：库存数展示为占位符，不影响主流程
+  }
+}
 
 function iconSrc(app: Project): string {
   if (iconFailed[app.id]) return '/default-app.svg';
@@ -241,6 +255,7 @@ onMounted(async () => {
   try {
     const data = await request<Paged<Project>>('/projects?page_size=150');
     apps.value = data.items;
+    loadAppCounts();
     revealSelected();
   } catch {
     apps.value = [];
@@ -395,6 +410,7 @@ onUnmounted(() => {
                         @error="onIconError(app.id)"
                       />
                       <span class="line-clamp-2 w-full text-xs font-medium leading-4 text-slate-700">{{ app.name }}</span>
+                      <span class="text-[10px] font-semibold leading-none text-emerald-600">约{{ appCounts[app.id] ?? '-' }}库存</span>
                     </button>
                     <div
                       v-for="slot in pageSize - page.length"

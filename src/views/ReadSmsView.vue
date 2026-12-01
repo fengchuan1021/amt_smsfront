@@ -334,7 +334,7 @@ onMounted(() => {
             <Dropdown v-model="projectId" :options="projects" option-label="name" option-value="id" placeholder="选择项目" filter filter-placeholder="搜索项目" class="flex-1"><template #option="slotProps"><div class="flex w-full items-center justify-between gap-3"><span>{{ slotProps.option.name }}</span><span class="flex items-center gap-3 text-xs"><span class="text-slate-400">{{ formatYuan(slotProps.option.price) }} 元/30分钟</span><span class="font-semibold text-emerald-600">可用 {{ projectCounts[slotProps.option.id] ?? '-' }} 张</span></span></div></template></Dropdown>
             <span class="shrink-0 whitespace-nowrap text-xs font-semibold text-emerald-600">
               <i v-if="countLoading" class="pi pi-spin pi-spinner text-xs" />
-              <template v-else>可用 {{ selectedAvailable ?? '-' }} 张</template>
+              <template v-else>可用约 {{ selectedAvailable ?? '-' }} 张</template>
             </span>
           </div>
           <div class="flex items-center gap-3">
